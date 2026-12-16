@@ -1,0 +1,12 @@
+/* Faixa central de conteúdo: largura máxima + margens laterais.
+   Use em todo bloco interno de seção (header, hero, próximas seções). */
+.container {
+  width: min(calc(100% - var(--container-gutter)), var(--container-max));
+  margin-inline: auto;
+}
+
+@media (max-width: 760px) {
+  .container {
+    width: min(calc(100% - var(--container-gutter-sm)), var(--container-max));
+  }
+}

@@ -1,0 +1,169 @@
+.hero__art {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  aspect-ratio: 680 / 480;
+}
+
+.hero-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+
+  --art-line: var(--color-line-muted);
+  --art-light: var(--color-text-muted);
+  --art-fill: var(--color-map-front);
+  --art-accent: var(--color-accent);
+  --art-window: var(--color-background);
+  --art-map-back: var(--color-map-back);
+  --art-map-middle: var(--color-map-middle);
+}
+
+.hero-art path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero-art__contours path {
+  stroke: var(--art-line);
+  stroke-width: 1.2;
+}
+
+.hero-art__layer {
+  stroke: var(--art-light);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+
+.hero-art__layer--back {
+  fill: var(--art-map-back);
+  stroke-opacity: 0.35;
+}
+
+.hero-art__layer--middle {
+  fill: var(--art-map-middle);
+  stroke-opacity: 0.55;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: float 7s ease-in-out infinite;
+}
+
+.hero-art__layer--front {
+  fill: var(--art-fill);
+}
+
+.hero-art__map-top {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: float 7s ease-in-out -3s infinite;
+}
+
+.hero-art__grid {
+  stroke: var(--art-light);
+  stroke-width: 0.8;
+  opacity: 0.3;
+}
+
+.hero-art__borders {
+  stroke: var(--art-light);
+  stroke-width: 1.4;
+  opacity: 0.9;
+}
+
+.hero-art__links path {
+  stroke: var(--art-accent);
+  stroke-width: 1.6;
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: links-draw 1.2s ease-out 500ms forwards;
+}
+
+.hero-art__links circle {
+  fill: var(--art-accent);
+}
+
+.hero-art__window rect {
+  fill: var(--art-window);
+  stroke: var(--art-light);
+  stroke-width: 1.3;
+}
+
+.hero-art__window path {
+  stroke: var(--art-line);
+  stroke-width: 2;
+}
+
+.hero-art__dot {
+  fill: var(--art-accent);
+}
+
+.hero-art__tree {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: float 6s ease-in-out 1s infinite;
+}
+
+.hero-art__window {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: window-enter 650ms ease-out forwards;
+}
+
+.hero-art__window--top {
+  animation-delay: 700ms;
+}
+
+.hero-art__window--middle {
+  animation-delay: 900ms;
+}
+
+.hero-art__window--bottom {
+  animation-delay: 1100ms;
+}
+
+@keyframes links-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes window-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .hero__art {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art__links path,
+  .hero-art__layer--middle,
+  .hero-art__map-top,
+  .hero-art__tree,
+  .hero-art__window {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transform: none;
+  }
+}

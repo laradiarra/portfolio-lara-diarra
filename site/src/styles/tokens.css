@@ -1,0 +1,56 @@
+:root {
+  color-scheme: dark;
+
+  /* Paleta da marca */
+  --brand-green: #123f2e;
+  --brand-green-deep: #183f39;
+  --brand-green-forest: #213129;
+  --brand-green-muted: #466259;
+  --brand-sage: #e3e8d6;
+  --brand-cream: #f7f5ef;
+  --brand-ochre: #b59461;
+  --brand-terracotta: #a34824;
+
+  /* Tipografia */
+  --font-heading: 'Montserrat', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Tema escuro da interface */
+  --color-background: #101411;
+  --color-surface: var(--brand-green-forest);
+  --color-text: var(--brand-cream);
+  --color-text-muted: var(--brand-sage);
+  --color-accent: var(--brand-ochre);
+  --color-border: rgb(227 232 214 / 25%);
+  --color-on-accent: var(--brand-green-forest);
+  --color-accent-hover: var(--brand-cream);
+
+  /* Tons de fundo usados no gradiente do Hero */
+  --color-background-deep: #0c110e;
+  --color-background-deepest: #0b100d;
+  --color-glow: rgb(42 76 56 / 28%);
+
+  /* Camadas do mapa na arte do Hero */
+  --color-map-back: #0f1c18;
+  --color-map-middle: #13251f;
+  --color-map-front: var(--brand-green-deep);
+
+  /* Linhas discretas (ondas e detalhes da arte) */
+  --color-line-muted: var(--brand-green-muted);
+
+  /* Pesos de fonte */
+  --font-weight-semibold: 600;
+
+  /* Layout
+     Ponto de quebra único do celular: 760px.
+     (media queries não aceitam variáveis CSS; use sempre este valor) */
+  --container-max: 1600px;
+  --container-gutter: 64px; /* soma das margens laterais */
+  --container-gutter-sm: 40px; /* idem, no celular */
+  --header-height: 88px;
+  --header-height-sm: 64px;
+
+  /* Formas e movimento */
+  --radius-sm: 6px;
+  --transition-fast: 180ms ease;
+}

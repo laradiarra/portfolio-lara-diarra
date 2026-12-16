@@ -1,0 +1,130 @@
+.site-header {
+  position: relative;
+  z-index: 10;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header__inner {
+  min-height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.site-header__brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.site-header__brand picture {
+  display: flex;
+  align-items: center;
+}
+
+.site-header__logo {
+  display: block;
+  width: 220px;
+  height: auto;
+}
+
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 48px);
+  font-size: 0.95rem;
+}
+
+.site-header__nav a {
+  transition: color var(--transition-fast);
+}
+
+.site-header__nav a:hover {
+  color: var(--color-accent);
+}
+
+.site-header__menu-toggle {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .site-header__inner {
+    min-height: var(--header-height-sm);
+    flex-direction: row;
+    gap: 16px;
+  }
+
+  .site-header__logo {
+    width: 60px;
+  }
+
+  .site-header__menu-toggle {
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .site-header__menu-toggle span {
+    width: 22px;
+    height: 2px;
+    display: block;
+    background: currentColor;
+    transition: transform var(--transition-fast), opacity var(--transition-fast);
+  }
+
+  .site-header__menu-toggle.is-open span:first-child {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .site-header__menu-toggle.is-open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .site-header__menu-toggle.is-open span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .site-header__nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    width: 100%;
+    padding: 16px 24px 20px;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .site-header__nav.is-open {
+    display: flex;
+  }
+
+  .site-header__nav a {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .site-header__nav a:last-child {
+    margin-top: 14px;
+    padding: 13px 16px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    text-align: center;
+    font-weight: var(--font-weight-semibold);
+  }
+}
